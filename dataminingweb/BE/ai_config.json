@@ -1,0 +1,4 @@
+{
+    "llm_mode": "gemini",
+    "embed_mode": "local"
+}

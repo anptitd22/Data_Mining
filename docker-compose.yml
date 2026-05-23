@@ -1,0 +1,20 @@
+services:
+  dataminingweb:
+    build:
+      context: ./dataminingweb
+      dockerfile: Dockerfile
+    image: dataminingweb:latest
+    ports:
+      - "8080:80"
+    environment:
+      # Optional: pass secrets/keys here (or use env_file)
+      # GEMINI_API_KEY: ""
+      # HF_API_KEY: ""
+      # NOTE: current BE/core/config.py reads parquet paths from settings; consider mounting data + updating paths.
+      UVICORN_WORKERS: "1"
+    volumes:
+      # Persist SQLite chat history
+      - ./dataminingweb/BE/chat_history.db:/app/BE/chat_history.db
+      # Optional: mount data directory if you add it to BE/data
+      # - ./dataminingweb/BE/data:/app/BE/data:ro
+    restart: unless-stopped

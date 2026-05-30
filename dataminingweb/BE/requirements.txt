@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+sentence-transformers
+transformers
+faiss-cpu
+pyarrow
+pandas
+numpy
+accelerate

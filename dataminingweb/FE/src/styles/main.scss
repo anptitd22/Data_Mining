@@ -1,0 +1,290 @@
+@use "sass:color";
+
+// Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+// Administrative Professional Design System
+$gov-blue: #004a99;       // Professional Gov Blue
+$action-blue: #007bff;    // Interaction Blue
+$bright-bg: #f4f7fa;      // Clean Page Background
+$surface-white: #ffffff;  // Card & Component Background
+$dark-text: #1e293b;      // Deep Slate for text
+$muted-text: #64748b;     // Muted Slate
+$border-color: #e2e8f0;   // Subtle Borders
+
+// Bootstrap Overrides
+$primary: $gov-blue;
+$body-bg: $bright-bg;
+$body-color: $dark-text;
+$font-family-sans-serif: 'Outfit', sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: $font-family-sans-serif;
+
+// Import Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+:root {
+  --sidebar-bg: #f0f7ff; // Soft Light Blue (Azure)
+  --sidebar-text: #0f172a;
+  --portal-bg: #ffffff; // Clean white for main content to pop
+  --text-primary: #1e293b;
+  --user-msg-bg: #1e293b;
+  --assistant-msg-bg: #ffffff;
+  --accent-color: #007bff;
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+&:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+body {
+  background-color: var(--portal-bg);
+  color: var(--text-primary);
+  font-family: $font-family-base;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Layout Components
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--portal-bg);
+}
+
+.sidebar {
+  width: 280px;
+  background-color: var(--sidebar-bg);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: none;
+  z-index: 10;
+}
+
+.main-content {
+  background-color: transparent !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 12px;
+  overflow: hidden;
+}
+
+// Admin Portal Cards - Upgraded for Wikimini
+.admin-card {
+  border: 1px solid $border-color;
+  background: $surface-white;
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: $action-blue;
+    transition: width 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    border-color: rgba($action-blue, 0.2);
+    
+    &::before {
+      width: 4px;
+    }
+
+    .card-title {
+      color: $gov-blue;
+    }
+
+    .card-icon-container {
+      background: rgba($action-blue, 0.1);
+      transform: scale(1.1) rotate(5deg);
+    }
+  }
+
+  .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card-icon-container {
+    width: 42px;
+    height: 42px;
+    background: #f8fafc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    transition: all 0.4s ease;
+    color: $action-blue;
+  }
+  
+  .card-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: $dark-text;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+  }
+  
+  .card-text {
+    font-size: 0.85rem;
+    color: $muted-text;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+}
+
+// Chat Area
+.chat-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: $surface-white;
+}
+
+.message-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+  scroll-behavior: smooth;
+}
+
+.message-row {
+  display: flex;
+  margin-bottom: 24px;
+  gap: 16px;
+  
+  &.user {
+    flex-direction: row-reverse;
+    .text {
+      background-color: var(--user-msg-bg);
+      border-radius: 16px 4px 16px 16px;
+    }
+  }
+  
+  &.assistant {
+    .text {
+      background-color: #f8fafc;
+      border: 1px solid $border-color;
+      border-radius: 4px 16px 16px 16px;
+    }
+  }
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 11px;
+  
+  &.user {
+    background: $action-blue;
+    color: white;
+  }
+  
+  &.assistant {
+    background: $gov-blue;
+    color: white;
+  }
+}
+
+.text {
+  max-width: 80%;
+  padding: 12px 18px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: $dark-text;
+}
+
+// Custom Typography
+.portal-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: $gov-blue;
+  position: relative;
+  
+  &::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 4px;
+    background: $action-blue;
+    border-radius: 2px;
+    margin-top: 8px;
+  }
+}
+
+// Buttons
+.btn-admin {
+  background-color: $gov-blue;
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background-color: color.adjust($gov-blue, $lightness: -5%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba($gov-blue, 0.2);
+    color: white;
+  }
+  
+  &:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+  }
+}
+
+// Utilities
+.italic { font-style: italic; }
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.backdrop-blur {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

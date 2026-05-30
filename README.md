@@ -6,7 +6,7 @@ This project builds a multimodal Retrieval-Augmented Generation (RAG) system ove
 
 # DAG
 
-![alt text](images/image.png)
+![alt text](images/2aOboQa0uUfdwFXOQysYq2vIa9pdHm3EiR0VcE9Q.jpg)
 
 # How to run
 - Step1: Run project
